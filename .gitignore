@@ -1,0 +1,6 @@
+﻿*.pt
+*.onnx
+runs/
+engine_fire_smoke/runs/
+data/
+bus.jpg
