@@ -1,5 +1,6 @@
 ﻿*.pt
 *.onnx
+*.mp4
 runs/
 engine_fire_smoke/runs/
 data/
