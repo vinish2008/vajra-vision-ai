@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sys
 from fastapi.testclient import TestClient
 
@@ -14,16 +14,19 @@ def test_health_endpoint():
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
+    assert data["status"] == "online"
     assert data["engine"] == "engine_1_fire_smoke"
-    assert data["default_imgszb] == 416
+    assert data["default_imgsz"] == 416
 
 
 def test_detector_schema_and_classes():
-    detector = FireSmokeDetector(weights_path="engine_fire_smoke/best.pt", conf_thresh=0.40)
+    detector = FireSmokeDetector(
+        weights_path="engine_fire_smoke/best.pt", conf_thresh=0.40
+    )
     test_images = sorted(os.listdir("data/test_images"))
     sample_path = os.path.join("data/test_images", test_images[0])
 
-    result = detector.predict_image(sample_path, imgszm416)
+    result = detector.predict_image(sample_path, imgsz=416)
     assert result["engine"] == "engine_1_fire_smoke"
     assert isinstance(result["inference_ms"], float)
     assert isinstance(result["detections"], list)
@@ -52,6 +55,6 @@ def test_predict_api_valid_image():
 def test_predict_api_rejects_non_image():
     response = client.post(
         "/predict",
-        files={"file": ("notes.txt", b[not an image", "text/plain")},
+        files={"file": ("notes.txt", b"not an image", "text/plain")},
     )
     assert response.status_code == 400
