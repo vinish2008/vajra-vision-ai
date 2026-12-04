@@ -1,0 +1,202 @@
+[
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.325188+00:00",
+    "source": "fire_smoke_00.jpg",
+    "inference_ms": 135.39,
+    "total_ms": 161.86,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8289,
+        "bbox_xyxy": [
+          27.1,
+          14.0,
+          376.4,
+          416.0
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.375454+00:00",
+    "source": "fire_smoke_01.jpg",
+    "inference_ms": 44.6,
+    "total_ms": 46.87,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.916,
+        "bbox_xyxy": [
+          116.9,
+          164.6,
+          497.4,
+          513.2
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.404817+00:00",
+    "source": "fire_smoke_02.jpg",
+    "inference_ms": 23.12,
+    "total_ms": 24.89,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.823,
+        "bbox_xyxy": [
+          98.7,
+          13.2,
+          439.9,
+          377.4
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.432114+00:00",
+    "source": "fire_smoke_03.jpg",
+    "inference_ms": 21.8,
+    "total_ms": 23.27,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8175,
+        "bbox_xyxy": [
+          98.4,
+          22.9,
+          324.5,
+          468.1
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.461244+00:00",
+    "source": "fire_smoke_04.jpg",
+    "inference_ms": 23.02,
+    "total_ms": 24.56,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8261,
+        "bbox_xyxy": [
+          229.1,
+          208.4,
+          611.5,
+          617.9
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.489320+00:00",
+    "source": "fire_smoke_05.jpg",
+    "inference_ms": 22.94,
+    "total_ms": 24.46,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8869,
+        "bbox_xyxy": [
+          182.1,
+          255.0,
+          567.4,
+          603.3
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.518322+00:00",
+    "source": "fire_smoke_06.jpg",
+    "inference_ms": 23.64,
+    "total_ms": 25.36,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "fire",
+        "confidence": 0.5335,
+        "bbox_xyxy": [
+          0.0,
+          0.0,
+          640.0,
+          640.0
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.545280+00:00",
+    "source": "fire_smoke_07.jpg",
+    "inference_ms": 21.48,
+    "total_ms": 23.1,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8711,
+        "bbox_xyxy": [
+          199.3,
+          182.1,
+          522.4,
+          568.2
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.576495+00:00",
+    "source": "fire_smoke_08.jpg",
+    "inference_ms": 24.87,
+    "total_ms": 26.57,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.8961,
+        "bbox_xyxy": [
+          180.1,
+          165.5,
+          591.2,
+          497.5
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "engine_1_fire_smoke",
+    "timestamp_utc": "2026-12-04T08:35:36.602672+00:00",
+    "source": "fire_smoke_09.jpg",
+    "inference_ms": 21.3,
+    "total_ms": 22.83,
+    "detection_count": 1,
+    "detections": [
+      {
+        "class": "smoke",
+        "confidence": 0.7285,
+        "bbox_xyxy": [
+          130.9,
+          50.9,
+          511.8,
+          430.8
+        ]
+      }
+    ]
+  }
+]
