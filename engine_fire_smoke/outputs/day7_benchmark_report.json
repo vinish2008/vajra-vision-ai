@@ -1,0 +1,29 @@
+[
+  {
+    "weights": "best.pt",
+    "imgsz": 320,
+    "images_tested": 10,
+    "avg_inference_ms": 16.62,
+    "avg_total_ms": 17.96,
+    "estimated_fps": 55.7,
+    "total_detections": 10
+  },
+  {
+    "weights": "best.pt",
+    "imgsz": 416,
+    "images_tested": 10,
+    "avg_inference_ms": 24.43,
+    "avg_total_ms": 26.23,
+    "estimated_fps": 38.1,
+    "total_detections": 10
+  },
+  {
+    "weights": "best.pt",
+    "imgsz": 640,
+    "images_tested": 10,
+    "avg_inference_ms": 42.63,
+    "avg_total_ms": 45.12,
+    "estimated_fps": 22.2,
+    "total_detections": 11
+  }
+]
