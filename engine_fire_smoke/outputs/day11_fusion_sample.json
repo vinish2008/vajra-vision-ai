@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-08T05:45:43.534865+00:00",
+  "node_id": "VAJRA-ESP32-04",
+  "location": {
+    "lat": 13.0499,
+    "lon": 80.2824,
+    "simulated": true
+  },
+  "alert_level": "CRITICAL_MULTI_MODAL",
+  "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+  "vision_summary": {
+    "fire_detected": false,
+    "smoke_detected": true,
+    "max_confidence": 0.829,
+    "inference_ms": 61.87
+  },
+  "sensor_telemetry": {
+    "flame_detected": true,
+    "mq2_ppm": 420.5,
+    "temp_c": 58.2
+  },
+  "advisory_note": "Decision-support output only. Requires human responder verification; does not certify structural safety or absence of survivors."
+}
