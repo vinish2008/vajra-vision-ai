@@ -1,0 +1,71 @@
+[
+  {
+    "timestamp_utc": "2026-12-14T13:00:37.144320+00:00",
+    "node_id": "VAJRA-ESP32-01",
+    "location": {
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "simulated": true
+    },
+    "alert_level": "ELEVATED_VISUAL_ONLY",
+    "rationale": "Visual hazard detected; physical sensors below critical threshold.",
+    "vision_summary": {
+      "fire_detected": false,
+      "smoke_detected": true,
+      "max_confidence": 0.829,
+      "inference_ms": 48.73
+    },
+    "sensor_telemetry": {
+      "flame_detected": false,
+      "mq2_ppm": 95.0,
+      "temp_c": 31.4
+    },
+    "advisory_note": "Decision-support output only. Requires human responder verification; does not certify structural safety or absence of survivors."
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:00:37.365844+00:00",
+    "node_id": "VAJRA-ESP32-02",
+    "location": {
+      "lat": 13.0604,
+      "lon": 80.2496,
+      "simulated": true
+    },
+    "alert_level": "CRITICAL_MULTI_MODAL",
+    "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+    "vision_summary": {
+      "fire_detected": false,
+      "smoke_detected": true,
+      "max_confidence": 0.916,
+      "inference_ms": 15.9
+    },
+    "sensor_telemetry": {
+      "flame_detected": false,
+      "mq2_ppm": 345.0,
+      "temp_c": 39.8
+    },
+    "advisory_note": "Decision-support output only. Requires human responder verification; does not certify structural safety or absence of survivors."
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:00:37.592854+00:00",
+    "node_id": "VAJRA-ESP32-04",
+    "location": {
+      "lat": 13.0499,
+      "lon": 80.2824,
+      "simulated": true
+    },
+    "alert_level": "CRITICAL_MULTI_MODAL",
+    "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+    "vision_summary": {
+      "fire_detected": false,
+      "smoke_detected": true,
+      "max_confidence": 0.823,
+      "inference_ms": 20.89
+    },
+    "sensor_telemetry": {
+      "flame_detected": true,
+      "mq2_ppm": 485.2,
+      "temp_c": 62.5
+    },
+    "advisory_note": "Decision-support output only. Requires human responder verification; does not certify structural safety or absence of survivors."
+  }
+]
