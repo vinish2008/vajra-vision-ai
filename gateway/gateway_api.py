@@ -3,6 +3,7 @@ import os
 import shutil
 import tempfile
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from vajra_gateway import VajraUnifiedGateway
 
 app = FastAPI(
@@ -25,9 +26,14 @@ def _append_incident(record):
         except Exception:
             history = []
     history.insert(0, record)
-    history = history[:50]  # Keep latest 50 incidents
+    history = history[:50]
     with open(FEED_PATH, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    return FileResponse("gateway/dashboard.html")
 
 
 @app.get("/health")

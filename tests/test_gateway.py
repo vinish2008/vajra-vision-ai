@@ -44,3 +44,9 @@ def test_gateway_incident_submission_and_feed():
     feed_resp = client.get("/incidents?limit=5")
     assert feed_resp.status_code == 200
     assert feed_resp.json()["count"] >= 1
+
+
+def test_gateway_dashboard_html():
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert "VAJRA-IoT Unified Vision Gateway" in resp.text
