@@ -1,27 +1,20 @@
-# VAJRA Vision AI — Engine 1 (Fire & Smoke Detection)
+# VAJRA-IoT & VAJRA Vision AI — Unified Disaster Decision-Support System
 
-CPU-optimized YOLOv11n fire and smoke detection module for the **VAJRA-IoT** disaster management platform.
+20-day internship deliverable combining **Intern 1 (Engine 1: YOLOv11n Fire & Smoke Detection + ESP32/LoRa Sensor Fusion)** with **Intern 2 (Engine 2: Human/Survivor Detection)** inside a **Unified VAJRA Vision Gateway** and offline tactical command console.
 
-## Decision-Support Boundary
-Engine 1 provides visual hazard alerts (ire, smoke) strictly as **decision-support telemetry** for first responders. It does not certify structural safety or confirm the absence of survivors.
-
-## Project Structure
-- engine_fire_smoke/detector.py — Core FireSmokeDetector class (est.pt, conf=0.40, imgsz=416)
-- engine_fire_smoke/stream_detector.py — Real-time video/webcam monitor with 3-frame temporal debouncing
-- engine_fire_smoke/benchmark_cpu.py — CPU resolution benchmark (320 vs 416 vs 640)
-- engine_fire_smoke/api.py — FastAPI microservice (/health, /predict)
-- 	ests/test_engine1.py — Automated pytest verification suite
-
-## CPU Benchmark Summary (10 Test Images)
-| Input Resolution (imgsz) | Avg Inference | Avg Total | Estimated FPS |
-| :--- | :---: | :---: | :---: |
-| 320 | 16.62 ms | 17.96 ms | 55.7 FPS |
-| 416 (Default) | 24.43 ms | 26.23 ms | 38.1 FPS |
-| 640 | 42.63 ms | 45.12 ms | 22.2 FPS |
+## 20-Day Milestone Plan
+- **Days 1-10:** Engine 1 core detector, camera stream monitor, CPU benchmark, FastAPI microservice & pytest suite.
+- **Days 11-13:** Multi-modal Vision + ESP32/LoRa+sensor fusion, offline replay ingestor & USB-Serial listener.
+- **Days 14-17:** Unified VAJRA Gateway interconnecting Intern 1 + Intern 2, Gateway FASTAPI service, offline command dashboard & E2E runner.
+- **Days 18-20:** CPU stress benchmark, false-positive & P1 triage regression tests, complete README.md & one-click demo launcher.
 
 ## Quick Start
-`ash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
 python -m pytest -v
-python -m uvicorn api:app --app-dir engine_fire_smoke --host 127.0.0.1 --port 8000
-`
+python gateway/run_e2e_pipeline.py
+python -m uvicorn gateway_api:app --app-dir gateway --host 127.0.0.1 --port 8000
+```
+
+## Safety Boundary
+Decision-support output only. Zero visual detections NEVER certifies structural safety or absence of trapped survivors.
