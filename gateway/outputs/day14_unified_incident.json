@@ -1,0 +1,32 @@
+{
+  "gateway_version": "vajra-gateway-v1.0",
+  "timestamp_utc": "2026-12-15T05:22:48.061948+00:00",
+  "node_id": "VAJRA-ESP32-04",
+  "location": {
+    "lat": 13.0499,
+    "lon": 80.2824,
+    "simulated": true
+  },
+  "dispatch_priority": "P2_HIGH_PRIORITY_RESPONSE",
+  "intern_1_fire_smoke_fusion": {
+    "alert_level": "CRITICAL_MULTI_MODAL",
+    "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+    "vision_summary": {
+      "fire_detected": false,
+      "smoke_detected": true,
+      "max_confidence": 0.829,
+      "inference_ms": 67.15
+    },
+    "sensor_telemetry": {
+      "flame_detected": true,
+      "mq2_ppm": 465.0,
+      "temp_c": 61.0
+    }
+  },
+  "intern_2_human_detection": {
+    "connection_mode": "OFFLINE_STUB_READY",
+    "persons_detected_count": 0,
+    "detections": []
+  },
+  "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety."
+}
