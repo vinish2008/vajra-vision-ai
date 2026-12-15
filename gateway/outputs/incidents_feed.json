@@ -1,6 +1,174 @@
 [
   {
     "gateway_version": "vajra-gateway-v1.0",
+    "timestamp_utc": "2026-12-15T05:29:20.695233+00:00",
+    "node_id": "VAJRA-ESP32-04",
+    "location": {
+      "lat": 13.0499,
+      "lon": 80.2824,
+      "simulated": true
+    },
+    "dispatch_priority": "P2_HIGH_PRIORITY_RESPONSE",
+    "intern_1_fire_smoke_fusion": {
+      "alert_level": "CRITICAL_MULTI_MODAL",
+      "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+      "vision_summary": {
+        "fire_detected": false,
+        "smoke_detected": true,
+        "max_confidence": 0.823,
+        "inference_ms": 27.5
+      },
+      "sensor_telemetry": {
+        "flame_detected": true,
+        "mq2_ppm": 495.5,
+        "temp_c": 64.0
+      }
+    },
+    "intern_2_human_detection": {
+      "connection_mode": "OFFLINE_STUB_READY",
+      "persons_detected_count": 0,
+      "detections": []
+    },
+    "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety.",
+    "source_image": "fire_smoke_02.jpg",
+    "gateway_roundtrip_ms": 2065.59
+  },
+  {
+    "gateway_version": "vajra-gateway-v1.0",
+    "timestamp_utc": "2026-12-15T05:29:18.628149+00:00",
+    "node_id": "VAJRA-ESP32-02",
+    "location": {
+      "lat": 13.0604,
+      "lon": 80.2496,
+      "simulated": true
+    },
+    "dispatch_priority": "P2_HIGH_PRIORITY_RESPONSE",
+    "intern_1_fire_smoke_fusion": {
+      "alert_level": "CRITICAL_MULTI_MODAL",
+      "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+      "vision_summary": {
+        "fire_detected": false,
+        "smoke_detected": true,
+        "max_confidence": 0.916,
+        "inference_ms": 27.8
+      },
+      "sensor_telemetry": {
+        "flame_detected": false,
+        "mq2_ppm": 360.0,
+        "temp_c": 41.2
+      }
+    },
+    "intern_2_human_detection": {
+      "connection_mode": "OFFLINE_STUB_READY",
+      "persons_detected_count": 0,
+      "detections": []
+    },
+    "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety.",
+    "source_image": "fire_smoke_01.jpg",
+    "gateway_roundtrip_ms": 2093.48
+  },
+  {
+    "gateway_version": "vajra-gateway-v1.0",
+    "timestamp_utc": "2026-12-15T05:29:16.533003+00:00",
+    "node_id": "VAJRA-ESP32-01",
+    "location": {
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "simulated": true
+    },
+    "dispatch_priority": "P3_VERIFY_AND_MONITOR",
+    "intern_1_fire_smoke_fusion": {
+      "alert_level": "ELEVATED_VISUAL_ONLY",
+      "rationale": "Visual hazard detected; physical sensors below critical threshold.",
+      "vision_summary": {
+        "fire_detected": false,
+        "smoke_detected": true,
+        "max_confidence": 0.829,
+        "inference_ms": 88.31
+      },
+      "sensor_telemetry": {
+        "flame_detected": false,
+        "mq2_ppm": 92.0,
+        "temp_c": 30.8
+      }
+    },
+    "intern_2_human_detection": {
+      "connection_mode": "OFFLINE_STUB_READY",
+      "persons_detected_count": 0,
+      "detections": []
+    },
+    "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety.",
+    "source_image": "fire_smoke_00.jpg",
+    "gateway_roundtrip_ms": 3716.88
+  },
+  {
+    "gateway_version": "vajra-gateway-v1.0",
+    "timestamp_utc": "2026-12-15T05:28:20.714176+00:00",
+    "node_id": "VAJRA-TEST-09",
+    "location": {
+      "lat": 13.05,
+      "lon": 80.28,
+      "simulated": true
+    },
+    "dispatch_priority": "P2_HIGH_PRIORITY_RESPONSE",
+    "intern_1_fire_smoke_fusion": {
+      "alert_level": "CRITICAL_MULTI_MODAL",
+      "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+      "vision_summary": {
+        "fire_detected": false,
+        "smoke_detected": true,
+        "max_confidence": 0.829,
+        "inference_ms": 44.59
+      },
+      "sensor_telemetry": {
+        "flame_detected": true,
+        "mq2_ppm": 450.0,
+        "temp_c": 60.5
+      }
+    },
+    "intern_2_human_detection": {
+      "connection_mode": "OFFLINE_STUB_READY",
+      "persons_detected_count": 0,
+      "detections": []
+    },
+    "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety.",
+    "source_image": "fire_smoke_00.jpg"
+  },
+  {
+    "gateway_version": "vajra-gateway-v1.0",
+    "timestamp_utc": "2026-12-15T05:26:36.938740+00:00",
+    "node_id": "VAJRA-TEST-09",
+    "location": {
+      "lat": 13.05,
+      "lon": 80.28,
+      "simulated": true
+    },
+    "dispatch_priority": "P2_HIGH_PRIORITY_RESPONSE",
+    "intern_1_fire_smoke_fusion": {
+      "alert_level": "CRITICAL_MULTI_MODAL",
+      "rationale": "Corroborated by both visual detection and physical sensor threshold.",
+      "vision_summary": {
+        "fire_detected": false,
+        "smoke_detected": true,
+        "max_confidence": 0.829,
+        "inference_ms": 42.89
+      },
+      "sensor_telemetry": {
+        "flame_detected": true,
+        "mq2_ppm": 450.0,
+        "temp_c": 60.5
+      }
+    },
+    "intern_2_human_detection": {
+      "connection_mode": "OFFLINE_STUB_READY",
+      "persons_detected_count": 0,
+      "detections": []
+    },
+    "safety_boundary": "Decision-support output only. Requires human responder verification; zero visual detections does NOT certify absence of trapped survivors or structural safety.",
+    "source_image": "fire_smoke_00.jpg"
+  },
+  {
+    "gateway_version": "vajra-gateway-v1.0",
     "timestamp_utc": "2026-12-15T05:24:28.006509+00:00",
     "node_id": "VAJRA-TEST-09",
     "location": {
