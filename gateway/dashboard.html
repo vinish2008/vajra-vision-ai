@@ -5,21 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VAJRA-IoT Unified Vision Command Console</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 20px; }
-    .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    :root {
+      --forest-bg: #0d241b;
+      --forest-card: #143326;
+      --forest-inset: #0a1b14;
+      --forest-border: #285240;
+      --sand-primary: #efe6d5;
+      --sand-muted: #cbbba0;
+      --electric-purple: #9d4edd;
+      --electric-purple-hover: #b565f2;
+    }
+    body { font-family: system-ui, sans-serif; background: var(--forest-bg); color: var(--sand-primary); margin: 0; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--forest-border); padding-bottom: 12px; margin-bottom: 20px; }
+    h2, h3 { color: var(--sand-primary); }
+    small { color: var(--sand-muted) !important; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
     .P1_IMMEDIATE_RESCUE_AND_SUPPRESSION, .P2_HIGH_PRIORITY_RESPONSE { background: #dc2626; color: #fff; }
     .P3_VERIFY_AND_MONITOR { background: #d97706; color: #fff; }
-    .P4_ROUTINE_PATROL { background: #16a34a; color: #fff; }
-    .banner { background: #1e293b; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: #fde68a; }
+    .P4_ROUTINE_PATROL { background: #16a34a; color: #fff; border: 1px solid #4ade80; }
+    .banner { background: var(--forest-card); border-left: 4px solid var(--electric-purple); border-top: 1px solid var(--forest-border); border-right: 1px solid var(--forest-border); border-bottom: 1px solid var(--forest-border); padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: var(--sand-primary); box-shadow: 0 0 18px rgba(157, 78, 221, 0.14); }
+    .banner strong { color: var(--electric-purple-hover); }
     .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
-    label { display: block; font-size: 12px; color: #94a3b8; margin-top: 10px; }
-    input, select { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-    button { width: 100%; margin-top: 16px; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .incident { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
-    .meta { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+    .card { background: var(--forest-card); border: 1px solid var(--forest-border); border-radius: 10px; padding: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+    label { display: block; font-size: 12px; color: var(--sand-muted); margin-top: 10px; font-weight: 600; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid var(--forest-border); background: var(--forest-inset); color: var(--sand-primary); box-sizing: border-box; }
+    input:focus, select:focus { outline: none; border-color: var(--electric-purple); box-shadow: 0 0 0 2px rgba(157, 78, 221, 0.35); }
+    button { width: 100%; margin-top: 16px; padding: 10px; background: linear-gradient(135deg, #7b2cbf, var(--electric-purple)); color: #fff; border: 1px solid #c77dff; border-radius: 6px; font-weight: 700; cursor: pointer; box-shadow: 0 0 14px rgba(157, 78, 221, 0.35); transition: all 0.15s ease; }
+    button:hover { background: linear-gradient(135deg, var(--electric-purple), var(--electric-purple-hover)); box-shadow: 0 0 20px rgba(181, 101, 242, 0.55); }
+    .incident { background: var(--forest-inset); border: 1px solid var(--forest-border); border-left: 3px solid var(--electric-purple); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .incident strong { color: var(--sand-primary); }
+    .meta { font-size: 12px; color: var(--sand-muted); margin-top: 6px; }
   </style>
 </head>
 <body>
