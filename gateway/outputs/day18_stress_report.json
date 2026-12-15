@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-15T05:30:55.789845+00:00",
+  "iterations": 20,
+  "imgsz": 416,
+  "cold_start_packet_ms": 3095.82,
+  "steady_state_min_ms": 2056.38,
+  "steady_state_avg_ms": 2069.3,
+  "steady_state_p95_ms": 2077.95,
+  "steady_state_max_ms": 2082.3,
+  "effective_throughput_fps": 0.47,
+  "priority_breakdown": {
+    "P3_VERIFY_AND_MONITOR": 9,
+    "P2_HIGH_PRIORITY_RESPONSE": 11
+  },
+  "engine2_modes_observed": [
+    "OFFLINE_STUB_READY"
+  ]
+}
