@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAJRA-IoT Unified Vision Command Console</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 20px; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .P1_IMMEDIATE_RESCUE_AND_SUPPRESSION, .P2_HIGH_PRIORITY_RESPONSE { background: #dc2626; color: #fff; }
+    .P3_VERIFY_AND_MONITOR { background: #d97706; color: #fff; }
+    .P4_ROUTINE_PATROL { background: #16a34a; color: #fff; }
+    .banner { background: #1e293b; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: #fde68a; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-top: 10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { width: 100%; margin-top: 16px; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .incident { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .meta { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2 style="margin:0;">VAJRA-IoT Unified Vision Gateway</h2>
+      <small style="color:#94a3b8;">Intern 1 (YOLOv11n Fire/Smoke + ESP32 LoRa) &times; Intern 2 (Human/Survivor Engine)</small>
+    </div>
+    <span id="status-pill" class="badge P4_ROUTINE_PATROL">GATEWAY ONLINE</span>
+  </header>
+
+  <div class="banner">
+    <strong>DECISION-SUPPORT BOUNDARY:</strong> Outputs assist responder prioritization only. Zero visual detections NEVER certifies structural safety or the absence of trapped survivors.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0;">Simulate Node Packet</h3>
+      <form id="simForm">
+        <label>Camera Frame (JPEG/PNG)</label>
+        <input type="file" id="frameFile" accept="image/*" required />
+        <label>ESP32 Node ID</label>
+        <input type="text" id="nodeId" value="VAJRA-ESP32-04" required />
+        <label>Flame Sensor Triggered</label>
+        <select id="flame">
+          <option value="true">True (Flame Detected)</option>
+          <option value="false">False (Normal)</option>
+        </select>
+        <label>MQ-2 Smoke/Gas (PPM)</label>
+        <input type="number" id="mq2" value="440" step="0.1" />
+        <label>Ambient Temp (&deg;C)</label>
+        <input type="number" id="tempC" value="59.0" step="0.1" />
+        <button type="submit">Run Multi-Modal Fusion</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin-top:0;">Live Triage Incident Feed</h3>
+        <button onclick="loadIncidents()" style="width:auto; margin:0; padding:6px 12px; font-size:12px;">Refresh</button>
+      </div>
+      <div id="feed">Loading incidents...</div>
+    </div>
+  </div>
+
+  <script>
+    async function loadIncidents() {
+      const res = await fetch('/incidents?limit=15');
+      const data = await res.json();
+      const feed = document.getElementById('feed');
+      if (!data.incidents.length) {
+        feed.innerHTML = '<p style="color:#94a3b8;">No incidents logged yet. Submit a frame on the left.</p>';
+        return;
+      }
+      feed.innerHTML = data.incidents.map(inc => `
+        <div class="incident">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${inc.node_id} &mdash; ${inc.intern_1_fire_smoke_fusion.alert_level}</strong>
+            <span class="badge ${inc.dispatch_priority}">${inc.dispatch_priority}</span>
+          </div>
+          <div class="meta">
+            Vision: Fire=${inc.intern_1_fire_smoke_fusion.vision_summary.fire_detected}, Smoke=${inc.intern_1_fire_smoke_fusion.vision_summary.smoke_detected} (Max Conf: ${inc.intern_1_fire_smoke_fusion.vision_summary.max_confidence}) |
+            Sensors: Flame=${inc.intern_1_fire_smoke_fusion.sensor_telemetry.flame_detected}, MQ2=${inc.intern_1_fire_smoke_fusion.sensor_telemetry.mq2_ppm} ppm, Temp=${inc.intern_1_fire_smoke_fusion.sensor_telemetry.temp_c}&deg;C |
+            Engine 2: ${inc.intern_2_human_detection.connection_mode} (Persons: ${inc.intern_2_human_detection.persons_detected_count})
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('simForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData();
+      fd.append('file', document.getElementById('frameFile').files[0]);
+      fd.append('node_id', document.getElementById('nodeId').value);
+      fd.append('flame_detected', document.getElementById('flame').value);
+      fd.append('mq2_ppm', document.getElementById('mq2').value);
+      fd.append('temp_c', document.getElementById('tempC').value);
+      await fetch('/incident', { method: 'POST', body: fd });
+      loadIncidents();
+    });
+
+    loadIncidents();
+  </script>
+</body>
+</html>
